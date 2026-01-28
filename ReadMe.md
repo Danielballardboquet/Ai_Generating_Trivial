@@ -59,7 +59,7 @@ Vamos a desglosar estos comandos en terminos de como se utilizan y cuales son su
 * **Test**: No requiere argumento, indica si se quiere ejecutar una prueba sin llamar al LLM, generando una carta de prueba.
 ## API
 
-El programa utiliza la APi de (Abacus Ai)[]. Si se quisiera utilizar otra Api, seria necesario cambiar el cliente que se encuentra en el archivo Include/LLM.py, y en concreto los siguientes comandos por las versiones de la API deseada:
+El programa utiliza la APi de Abacus Ai. Si se quisiera utilizar otra Api, seria necesario cambiar el cliente que se encuentra en el archivo Include/LLM.py, y en concreto los siguientes comandos por las versiones de la API deseada:
 
 ~~~python
 def LLM_mod(theme: str , questions : List[str], qnum : int, key: str) -> str:
