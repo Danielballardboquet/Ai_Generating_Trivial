@@ -5,7 +5,7 @@ import numpy as np
 import os
 from typing import List
 
-def Text2Image(questions , name, file_path , num, colors, card_color, background_color) -> None:
+def Text2Image(questions :  List[List[tuple[str,str]]], name : str, file_path: str, num : int, colors :List[str], card_color : str, background_color : str, t_margin: float,l_margin: float) -> None:
     for p, quest in enumerate(questions):
 
         circles = []
@@ -17,14 +17,14 @@ def Text2Image(questions , name, file_path , num, colors, card_color, background
         ax.add_patch(pc.Rectangle([0.02,0.03],0.96,0.94,linewidth=2, edgecolor=card_color, facecolor='none'))
 
         for k, color in enumerate(colors):
-            circles.append(plt.Circle((0.1, k/num+0.1), 0.05, facecolor=color,edgecolor="k"))
+            circles.append(plt.Circle((0.1, k*(t_margin-l_margin)/num+l_margin), 0.05, facecolor=color,edgecolor="k"))
             if len(quest[k][0]) > 50:
                 t = quest[k][1][:20]+"/n"+quest[k][1][20:]
-                text.append(ax.text(0.2, k/num+0.05, quest[k][0][50:]))
-                text.append(ax.text(0.2, k/num+0.1, quest[k][0][:50]+"-"))
+                text.append(ax.text(0.2, k*(t_margin-l_margin)/num+l_margin-0.05, quest[k][0][50:]))
+                text.append(ax.text(0.2, k*(t_margin-l_margin)/num+l_margin, quest[k][0][:50]+"-"))
             else:
                 t = quest[k][1]
-                text.append(ax.text(0.2, k/num+0.075, quest[k][0]))
+                text.append(ax.text(0.2, k*(t_margin-l_margin)/num+l_margin-0.025, quest[k][0]))
 
         for k,i in enumerate(circles):
             ax.add_patch(i)
@@ -52,14 +52,14 @@ def Text2Image(questions , name, file_path , num, colors, card_color, background
         ax.text(0.15, a,f"Trivial {name}", size = 20, rotation= "vertical",color=background_color)
     
         for k, color in enumerate(colors):
-            circles.append(plt.Circle((0.4, k/num+0.1), 0.05, facecolor=color,edgecolor="k"))
+            circles.append(plt.Circle((0.4, k*(t_margin-l_margin)/num+l_margin), 0.05, facecolor=color,edgecolor="k"))
             if len(quest[k][1]) > 30:
                 t = quest[k][1][:20]+"/n"+quest[k][1][20:]
-                text.append(ax.text(0.5, k/num+0.05, quest[k][1][30:]))
-                text.append(ax.text(0.5, k/num+0.1, quest[k][1][:30]+"-"))
+                text.append(ax.text(0.5, k*(t_margin-l_margin)/num+l_margin-0.05, quest[k][1][30:]))
+                text.append(ax.text(0.5, k*(t_margin-l_margin)/num+l_margin, quest[k][1][:30]+"-"))
             else:
                 t = quest[k][1]
-                text.append(ax.text(0.5, k/num+0.075, quest[k][1]))
+                text.append(ax.text(0.5, k*(t_margin-l_margin)/num+l_margin-0.025, quest[k][1]))
 
         for k,i in enumerate(circles):
             ax.add_patch(i)
